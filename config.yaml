@@ -1,0 +1,62 @@
+# ─────────────────────────────────────────────────────────────
+#  Research Shorts Bot: settings you can change
+# ─────────────────────────────────────────────────────────────
+
+# Hosted Saral currently allows one output per user per day.
+# One Short daily; long videos are disabled.
+reels_per_day: 1          # vertical Shorts (one paper each)
+videos_per_day: 0         # 16:9 explainers (made from the top-ranked papers of the day)
+
+# When each upload goes public (India time, 24h). Uploads happen in one batch;
+# YouTube publishes each one at its time. The list lengths should match the counts above.
+timezone: "Asia/Kolkata"
+reel_times:  ["08:00"]
+video_times: []
+
+# Paper discovery
+topics_boost:             # papers mentioning these get ranked higher
+  - large language model
+  - LLM
+  - transformer
+  - diffusion
+  - reinforcement learning
+  - agent
+  - reasoning
+  - multimodal
+  - vision-language
+  - deep learning
+  - neural network
+  - fine-tuning
+  - benchmark
+arxiv_categories: ["cs.LG", "cs.AI", "cs.CL", "cs.CV", "stat.ML"]
+min_hf_upvotes: 3         # ignore Hugging Face daily papers with fewer upvotes
+
+# ── Saral ────────────────────────────────────────────────────
+# hosted   = use your account on saral.democratiseresearch.in (needs SARAL_EMAIL + SARAL_PASSWORD secrets,
+#            no AI keys). Default.
+# selfhost = run your own copy of Saral on the GitHub machine (needs GEMINI_API_KEY + SARVAM_API_KEY).
+saral_mode: "hosted"
+saral_site: "https://saral.democratiseresearch.in"
+saral_api_url: ""         # leave empty = found automatically. If the log says it couldn't, paste it here (see README)
+selfhost_url: "http://localhost:8080"
+selfhost_user: "ronak-bot"
+
+language: "english"       # narration language; Saral also does hindi, tamil, telugu, bengali, ...
+reel_avatar_pair: "male1_female1"   # male1_female1 | male1_female2 | male2_female1 | male2_female2
+video_voice_gender: "male"          # male | female
+video_audience: "intermediate"      # novice | intermediate | expert
+video_tone: "conversational"        # formal | conversational
+
+# ── YouTube ──────────────────────────────────────────────────
+# How the 16:9 videos are posted:
+#   youtube_api = the bot's own YouTube connection (scheduled times above, tags). Default.
+#   saral_share = Saral's own "Share to YouTube" button (posts public right away, no tags/scheduling;
+#                 connect YouTube once inside Saral's dashboard first). Useful while your API audit is pending.
+long_video_upload: "youtube_api"
+youtube_category_id: "28"           # 28 = Science & Technology (27 = Education)
+made_for_kids: false
+default_language: "en"
+
+# Titles: built from Saral's own script. Add an optional free GEMINI_API_KEY secret for sharper ones.
+gemini_model: "gemini-flash-latest"
+channel_name: "Ronak Tiwari"

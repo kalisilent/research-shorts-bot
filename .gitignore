@@ -1,0 +1,9 @@
+# never commit these
+client_secret*.json
+.env
+# generated
+out/
+saral-logs/
+.venv/
+__pycache__/
+.pytest_cache/
