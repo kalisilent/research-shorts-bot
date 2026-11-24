@@ -1,0 +1,49 @@
+name: Upload existing Short
+on:
+  workflow_dispatch:
+    inputs:
+      source_run_id:
+        description: Completed dry-run ID containing one Short
+        required: true
+        type: string
+concurrency:
+  group: daily-shorts
+  cancel-in-progress: false
+permissions:
+  contents: write
+  actions: read
+jobs:
+  upload:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -q -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: output-${{ inputs.source_run_id }}
+          run-id: ${{ inputs.source_run_id }}
+          github-token: ${{ github.token }}
+          path: out/existing
+      - name: Upload existing Short
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: python -m bot.upload_existing out/existing
+      - name: Save upload history
+        if: always()
+        run: |
+          git config user.name research-shorts-bot
+          git config user.email actions@users.noreply.github.com
+          git add history.json
+          git diff --cached --quiet || (git commit -m "Record existing Short upload" && git push)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: upload-result-${{ github.run_id }}
+          path: out/upload-result.json
+          if-no-files-found: ignore

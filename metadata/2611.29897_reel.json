@@ -1,0 +1,15 @@
+{
+  "title": "Humanoid Robot Motion Explained | Motion Mamba 2.0",
+  "description": "How does Motion Mamba 2.0 help humanoid robots generate longer, controllable motion? This AI research Short explains how memory of past motion helps guide what comes next.\n\nThe paper reports motion rollouts of up to 39.52 seconds on the retargeted HiPHI benchmark, and separately demonstrates real-world control on a Unitree G1 robot.\n\nPaper: Motion Mamba 2.0: Autoregressive Diffusion Mamba for Long-Horizon Humanoid Control\n✍️ Authors: Yue Huang, Tianshan Zhang, Zeyu Zhang, Jayeon Kang, Akide Liu et al.\n🔗 https://arxiv.org/abs/2611.29897\n\nAll credit for the research goes to the authors. This is an AI-assisted summary made with SARAL AI (saral.democratiseresearch.in) and may simplify details; read the paper for the full picture.\n\n#Shorts #Robotics #HumanoidRobots #AIResearch",
+  "tags": [
+    "Motion Mamba 2.0",
+    "humanoid robots",
+    "robot motion generation",
+    "robotics AI",
+    "Unitree G1",
+    "AI research explained",
+    "diffusion models",
+    "Mamba",
+    "machine learning"
+  ]
+}
